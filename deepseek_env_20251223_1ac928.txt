@@ -1,0 +1,18 @@
+# Backend
+NODE_ENV=development
+PORT=3001
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+ENCRYPTION_KEY=32-char-long-encryption-key-for-api-keys
+
+# Database
+DATABASE_URL="postgresql://trading_user:trading_password@localhost:5432/trading_platform"
+
+# Redis
+REDIS_URL="redis://localhost:6379"
+
+# Frontend
+NEXT_PUBLIC_API_URL="http://localhost:3001"
+NEXT_PUBLIC_WS_URL="ws://localhost:3002"
+
+# Binance Testnet (for execution service)
+BINANCE_TESTNET_URL="https://testnet.binance.vision"

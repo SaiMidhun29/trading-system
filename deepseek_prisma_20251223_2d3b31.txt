@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  apiKey    String   @unique
+  secretKey String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders OrderCommand[]
+
+  @@map("users")
+}
+
+model OrderCommand {
+  id        String   @id @default(uuid())
+  userId    String
+  orderId   String   @unique
+  symbol    String
+  side      String   // BUY or SELL
+  type      String   // MARKET, LIMIT, etc.
+  quantity  Float
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+  events    OrderEvent[]
+
+  @@map("order_commands")
+}
+
+model OrderEvent {
+  id        String   @id @default(uuid())
+  orderId   String
+  userId    String
+  status    String   // FILLED, REJECTED, PARTIALLY_FILLED
+  symbol    String
+  side      String
+  quantity  Float
+  price     Float?
+  timestamp DateTime
+  createdAt DateTime @default(now())
+
+  command   OrderCommand @relation(fields: [orderId], references: [orderId])
+
+  @@map("order_events")
+}
+
+model PriceData {
+  id        String   @id @default(uuid())
+  symbol    String
+  price     Float
+  timestamp DateTime @default(now())
+
+  @@index([symbol, timestamp])
+  @@map("price_data")
+}
